@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/app.css?v=1" />
+  <link rel="stylesheet" href="assets/css/app.css?v=2" />
   <script>try{var t=localStorage.getItem("sinag-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}</script>
 </head>
 <body>
@@ -183,7 +183,9 @@
 
   <footer class="foot wrap">
     <p>Built by <a href="https://cjmanlapat.github.io/" target="_blank" rel="noopener">CJ Manlapat</a> as a personal project. Sun data from NASA POWER. Electricity rate from Meralco's published rates. CO2 factor from the Department of Energy. This tool gives estimates only. A licensed installer should check your roof and wiring before you buy.</p>
+    <p class="foot-copy">© <span class="js-year">2026</span> CJ Manlapat. All rights reserved.</p>
   </footer>
+  <script>(function(){var y=new Date().getFullYear();if(y>=2026)document.querySelectorAll(".js-year").forEach(function(e){e.textContent=y;});})();</script>
 
   <!-- Price list & settings -->
   <dialog id="prices-dlg" class="dlg dlg-lg">
