@@ -302,3 +302,5 @@ input.bad { outline: 2px solid var(--red); border-color: transparent; }
   .pq footer { margin-top: 14pt; padding-top: 6pt; border-top: .6pt solid #bbb; font-size: 7.8pt; color: #666; }
 }
 #summary { scroll-margin-top: 80px; }
+
+.foot .foot-copy { margin-top: .55rem; }
