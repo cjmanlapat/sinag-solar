@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sinag · Rooftop Solar Calculator &amp; Quote for Philippine Homes</title>
+  <meta name="description" content="Find out how much rooftop solar costs in the Philippines, how much you save on your Meralco bill, when it pays for itself, and how much CO2 you avoid. Uses NASA sun data for your exact location." />
+  <meta name="author" content="CJ Manlapat" />
+  <meta name="theme-color" content="#f7f7f4" />
+  <meta property="og:title" content="Sinag · Rooftop Solar Calculator for Philippine Homes" />
+  <meta property="og:description" content="Cost, savings, payback and CO2 for rooftop solar in the Philippines, with an itemized quote." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/app.css?v=1" />
+  <script>try{var t=localStorage.getItem("sinag-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sun-logo" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><circle cx="16" cy="16" r="5" fill="var(--logo-ink)"/><g stroke="var(--logo-ink)" stroke-width="2.2" stroke-linecap="round"><path d="M16 5.5v2.6M16 23.9v2.6M5.5 16h2.6M23.9 16h2.6M8.6 8.6l1.8 1.8M21.6 21.6l1.8 1.8M8.6 23.4l1.8-1.8M21.6 10.4l1.8-1.8"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 18l2.5-12h11L20 18zM5.2 12h13.6M10 6l-1 12M14 6l1 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M21 10.5v3M7 10v4M10.5 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-peso" viewBox="0 0 24 24"><path d="M8 20V4h5a4.5 4.5 0 0 1 0 9H8M5.5 8h12M5.5 10.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8M12 17.2v.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./" aria-label="Sinag home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-sun-logo"/></svg>
+        <span class="brand-text"><span class="brand-name">Sinag</span><span class="brand-sub">Rooftop solar calculator · Philippines</span></span>
+      </a>
+      <nav class="top-actions" aria-label="Tools">
+        <button class="icon-btn" type="button" id="prices-btn" title="Price list and settings"><svg class="ic"><use href="#i-gear"/></svg><span class="hide-sm">Prices &amp; settings</span></button>
+        <button class="icon-btn" type="button" id="help-btn" title="How it works" aria-label="How it works"><svg class="ic"><use href="#i-help"/></svg></button>
+        <a class="icon-btn hide-xs" href="https://github.com/cjmanlapat/sinag-solar" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code"><svg class="ic"><use href="#i-github"/></svg></a>
+        <button class="icon-btn" type="button" id="theme-btn" aria-label="Switch colour theme" title="Light / dark"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Is rooftop solar worth it <em>for your home?</em></h1>
+      <p>Enter your city, your monthly bill and your roof size. You'll see the right system size, an itemized price, your monthly savings, when it pays for itself, and how much CO2 you avoid.</p>
+    </section>
+
+    <div class="layout">
+      <!-- ================= INPUTS ================= -->
+      <form class="inputs" id="inputs" novalidate autocomplete="off">
+        <fieldset class="step card">
+          <legend><span class="n">1</span>Where is the house?</legend>
+          <label class="field">City or municipality
+            <select id="city"></select>
+          </label>
+          <div class="exact" id="exact-box" hidden>
+            <div class="two">
+              <label class="field">Latitude<input id="lat" inputmode="decimal" placeholder="14.6760" /></label>
+              <label class="field">Longitude<input id="lon" inputmode="decimal" placeholder="121.0437" /></label>
+            </div>
+          </div>
+          <div class="row-btns">
+            <button type="button" class="link-btn" id="geo-btn"><svg class="ic"><use href="#i-target"/></svg>Use my exact location</button>
+            <button type="button" class="link-btn" id="exact-btn">Enter coordinates</button>
+          </div>
+          <p class="hint" id="sun-hint"></p>
+        </fieldset>
+
+        <fieldset class="step card">
+          <legend><span class="n">2</span>Your electric bill</legend>
+          <label class="field">Electric company
+            <select id="utility">
+              <option value="meralco">Meralco</option>
+              <option value="other">Other company / co-op (enter your rate)</option>
+            </select>
+          </label>
+          <label class="field" id="rate-field">Rate per kWh (₱)
+            <input id="rate" inputmode="decimal" />
+          </label>
+          <p class="hint" id="rate-hint"></p>
+          <div class="seg" role="radiogroup" aria-label="Bill input type">
+            <button type="button" class="seg-b" data-bill="peso" aria-pressed="true">I know my bill (₱)</button>
+            <button type="button" class="seg-b" data-bill="kwh" aria-pressed="false">I know my kWh</button>
+          </div>
+          <label class="field" id="bill-field"><span id="bill-label">Average monthly bill (₱)</span>
+            <input id="bill" inputmode="decimal" />
+          </label>
+          <p class="hint" id="use-hint"></p>
+        </fieldset>
+
+        <fieldset class="step card">
+          <legend><span class="n">3</span>When do you use the most power?</legend>
+          <div class="chips3" role="radiogroup" aria-label="When you use power">
+            <button type="button" class="opt" data-day="0.30" aria-pressed="false"><b>Mostly at night</b><span>Out for work or school in the day</span></button>
+            <button type="button" class="opt" data-day="0.45" aria-pressed="true"><b>Day and night</b><span>Someone is home most days</span></button>
+            <button type="button" class="opt" data-day="0.65" aria-pressed="false"><b>Mostly daytime</b><span>Work from home, store, office</span></button>
+          </div>
+          <p class="hint">Solar makes power in the daytime. The more you use while the sun is up, the more you save.</p>
+        </fieldset>
+
+        <fieldset class="step card">
+          <legend><span class="n">4</span>Your roof</legend>
+          <label class="field">Usable roof area facing the sky (m²)
+            <input id="roof" inputmode="decimal" />
+          </label>
+          <p class="hint" id="roof-hint"></p>
+          <p class="mini-label">Roof type</p>
+          <div class="seg seg3" role="radiogroup" aria-label="Roof type">
+            <button type="button" class="seg-b" data-roof="metal" aria-pressed="true">GI sheet / metal</button>
+            <button type="button" class="seg-b" data-roof="concrete" aria-pressed="false">Flat concrete</button>
+            <button type="button" class="seg-b" data-roof="tile" aria-pressed="false">Tile</button>
+          </div>
+          <p class="mini-label">Shade on the roof</p>
+          <div class="seg seg3" role="radiogroup" aria-label="Shade">
+            <button type="button" class="seg-b" data-shade="0" aria-pressed="true">None</button>
+            <button type="button" class="seg-b" data-shade="0.05" aria-pressed="false">Some</button>
+            <button type="button" class="seg-b" data-shade="0.15" aria-pressed="false">A lot</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="step card">
+          <legend><span class="n">5</span>Your solar system</legend>
+          <div class="seg" role="radiogroup" aria-label="System type">
+            <button type="button" class="seg-b" data-type="grid" aria-pressed="true"><svg class="ic"><use href="#i-panel"/></svg>Solar only</button>
+            <button type="button" class="seg-b" data-type="hybrid" aria-pressed="false"><svg class="ic"><use href="#i-battery"/></svg>Solar + battery</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="netmeter" checked /><span class="tg"></span><span>Apply for Meralco net metering <small>Extra solar power you don't use is credited to your bill.</small></span></label>
+          <div class="size-box">
+            <p class="mini-label">Number of panels <span class="auto-tag" id="auto-tag">Recommended</span></p>
+            <div class="stepper">
+              <button type="button" class="st-b" id="p-minus" aria-label="Fewer panels"><svg class="ic"><use href="#i-minus"/></svg></button>
+              <div class="st-v"><b id="p-count">0</b><span id="p-kwp">0 kWp</span></div>
+              <button type="button" class="st-b" id="p-plus" aria-label="More panels"><svg class="ic"><use href="#i-plus"/></svg></button>
+            </div>
+            <button type="button" class="link-btn" id="p-reset" hidden>Back to recommended size</button>
+          </div>
+          <div id="batt-box" hidden>
+            <label class="field">Battery size
+              <select id="battery"></select>
+            </label>
+            <p class="hint" id="batt-hint"></p>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <section class="results" aria-live="polite">
+        <div class="summary" id="summary"></div>
+        <div class="tabs" role="tablist" aria-label="Details">
+          <button role="tab" class="tab on" data-tab="savings" aria-selected="true">Savings</button>
+          <button role="tab" class="tab" data-tab="quote" aria-selected="false">Quotation</button>
+          <button role="tab" class="tab" data-tab="monthly" aria-selected="false">Month by month</button>
+          <button role="tab" class="tab" data-tab="method" aria-selected="false">How we computed</button>
+        </div>
+        <div class="panel" id="panel-savings" role="tabpanel"></div>
+        <div class="panel" id="panel-quote" role="tabpanel" hidden></div>
+        <div class="panel" id="panel-monthly" role="tabpanel" hidden></div>
+        <div class="panel" id="panel-method" role="tabpanel" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <p>Built by <a href="https://cjmanlapat.github.io/" target="_blank" rel="noopener">CJ Manlapat</a> as a personal project. Sun data from NASA POWER. Electricity rate from Meralco's published rates. CO2 factor from the Department of Energy. This tool gives estimates only. A licensed installer should check your roof and wiring before you buy.</p>
+  </footer>
+
+  <!-- Price list & settings -->
+  <dialog id="prices-dlg" class="dlg dlg-lg">
+    <form method="dialog" id="prices-form" class="dlg-body" novalidate>
+      <header class="dlg-head"><div><h2>Prices &amp; settings</h2><p class="muted small">Installers: put your own supplier prices and company details here. They are saved in this browser only.</p></div><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></header>
+      <div id="prices-body"></div>
+      <footer class="dlg-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="prices-reset">Reset to defaults</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="prices-export"><svg class="ic"><use href="#i-download"/></svg>Save price list file</button>
+        <label class="btn btn-ghost btn-sm file-btn"><svg class="ic"><use href="#i-upload"/></svg>Load price list file<input type="file" id="prices-import" accept=".json,application/json" hidden /></label>
+        <span class="grow"></span>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="help-dlg" class="dlg">
+    <div class="dlg-body">
+      <header class="dlg-head"><h2>How Sinag works</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></header>
+      <div class="prose" id="help-body"></div>
+    </div>
+  </dialog>
+
+  <div class="mbar" id="mbar" aria-hidden="true"><div><span>You save</span><b id="mb-sav">—</b></div><div><span>Pays back in</span><b id="mb-pb">—</b></div><button type="button" class="btn btn-primary btn-sm" id="mb-go">See results</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="print-quote" aria-hidden="true"></div>
+
+  <script src="assets/js/sun-data.js?v=1"></script>
+  <script src="assets/js/settings.js?v=1"></script>
+  <script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
